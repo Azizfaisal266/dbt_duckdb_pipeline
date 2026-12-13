@@ -2,7 +2,9 @@ dbt_packages/
 dbt_internal_packages/
 logs/
 target/
-.env
+
+## virtual enviroment 
+.venv
 # Data Files 
 data/*.duckdb
 logs/
