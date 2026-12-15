@@ -1,5 +1,4 @@
 
-
 models:
   - name: job_postings
     description: "Job postings data"
@@ -9,23 +8,49 @@ models:
         columns: true
     columns:
       - name: job_id
-        description: "Unique identifier for each job posting"
+        description: "Job posting identifier"
+
       - name: job_title
         description: "Title of the job"
+        data_tests:
+          - not_null
+
       - name: company_name
         description: "Name of the hiring company"
+        data_tests:
+          - not_null
+
       - name: job_location
         description: "Location of the job"
+
       - name: job_via
         description: "Platform where the job was posted"
+        data_tests:
+          - not_null
+
       - name: job_schedule_type
         description: "Employment schedule type"
+
       - name: job_work_from_home
         description: "Indicates whether the job is remote"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [true, false]
+                quote: false
+
       - name: search_date
         description: "Date when the job was collected"
+        data_tests:
+          - not_null
+
       - name: search_term
         description: "Job role used in the search"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Data Analyst', 'Senior Data Analyst']
 
   - name: jobs_per_month
     description: "Monthly job posting statistics by role"
@@ -36,10 +61,22 @@ models:
     columns:
       - name: month
         description: "Month of job posting"
+        data_tests:
+          - not_null
+
       - name: role
-        description: "Job role"
+        data_tests:
+        - not_null 
+        - relationships:
+              arguments:
+                to: ref('job_postings')
+                field: search_term 
+              
+
       - name: postings
         description: "Total number of job postings"
+        data_tests:
+          - not_null
 
   - name: Top_locations
     description: "Top 10 locations with the highest number of job postings"
@@ -50,9 +87,17 @@ models:
     columns:
       - name: job_location
         description: "Location of the job postings"
+        data_tests:
+        - unique
+        - not_null
+          
+
+
       - name: postings
         description: "Total number of job postings in each location"
-        
+        data_tests:
+          - not_null
+
   - name: monthly_summary
     description: "Monthly summary of total and remote job postings"
     config:
@@ -62,9 +107,21 @@ models:
     columns:
       - name: month
         description: "Month of job postings"
+        data_tests:
+          - unique
+          - not_null
+
       - name: total_postings
         description: "Total job postings during the month"
+        data_tests:
+          - not_null
+
       - name: remote_postings
         description: "Number of remote job postings during the month"
+        data_tests:
+          - not_null
+
       - name: prc_remote
         description: "Percentage of job postings that are remote"
+        data_tests:
+          - not_null
