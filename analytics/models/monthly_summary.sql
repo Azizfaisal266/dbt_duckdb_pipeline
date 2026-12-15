@@ -5,7 +5,7 @@ GROUP BY month
 ) , remote AS (
 
 SELECT DATE_TRUNC('month',search_date) AS month , COUNT(*) AS remote_postings 
-FROM {{ref ('job_postings')}}
+FROM {{ ref ('job_postings') }}
 WHERE job_work_from_home
 GROUP BY month 
 ) 
