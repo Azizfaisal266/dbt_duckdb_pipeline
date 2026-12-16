@@ -26,6 +26,7 @@ The pipeline downloads raw data, transforms it into analytical insights, validat
 | **Reusable SQL logic** | Custom dbt macros | [`analytics/macros/`](analytics/macros/) |
 | **Environments** | Separate development and production profiles | [`profiles.yml`](ci/profiles.yml) |
 | **Workflow automation** | Build, test, and publish using GitHub Actions | [`dbt-ci.yml`](.github/workflows/dbt-ci.yml) |
+ | **Live dbt Documentation** | Published interactive documentation with model lineage and dependencies | [View Live Docs](https://azizfaisal266.github.io/dbt_duckdb_pipeline/) |
 | **Published warehouse** | Production DuckDB database uploaded as a GitHub Release asset | [GitHub Releases](https://github.com/Azizfaisal266/dbt_duckdb_pipeline/releases) |
 
 ---
@@ -51,6 +52,9 @@ The pipeline transforms raw job posting data into analytical models using dbt an
 | Model dependencies | Uses `ref()` to define dependencies between models |
 | Materializations | Uses views and tables depending on model requirements |
 | Data tests | Validates data using built-in dbt tests |
+Live dbt Documentation
+
+Explore the published dbt documentation, including model descriptions, dependencies, and lineage
 | Macros | Reuses SQL logic through custom macros |
 | Environments | Separates development and production targets |
 
