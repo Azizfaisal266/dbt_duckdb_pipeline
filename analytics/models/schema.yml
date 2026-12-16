@@ -50,7 +50,7 @@ models:
           - not_null
           - accepted_values:
               arguments:
-                values: ['Data Analyst', 'Senior Data Analyst']
+                values: ['Data Analyst', 'Data Engineer','Data Scientist']
 
   - name: jobs_per_month
     description: "Monthly job posting statistics by role"
