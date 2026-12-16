@@ -57,6 +57,20 @@ The pipeline transforms raw job posting data into analytical models using dbt an
 `dbt build` executes model transformations and data tests, ensuring that the pipeline produces reliable analytical outputs.
 
 ---
+### dbt Documentation & DAG
+
+The dbt documentation provides an overview of the models and their dependencies.
+
+Generate and view the documentation locally:
+
+```bash
+uv run dbt docs generate
+uv run dbt docs serve
+```
+
+#### Model Lineage (DAG)
+
+![dbt model lineage DAG](img/DAG_pipeline.JPG)
 
 ## Data Quality
 
@@ -197,6 +211,13 @@ uv run dbt build --profiles-dir ../ci
 ```
 
 ---
+
+### 7. Generate dbt Documentation
+
+```bash
+uv run dbt docs generate
+uv run dbt docs serve
+```
 
 ## Project Structure
 
