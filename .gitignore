@@ -10,3 +10,8 @@ wheels/
 .venv
 
 .vscode
+
+#Data_files
+data/
+*.duckdb
+logs/
